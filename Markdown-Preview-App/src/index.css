@@ -1,0 +1,169 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@source "./index.html";
+@source "./src/**/*.{js,jsx,ts,tsx}";
+
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+@theme {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --radius: var(--radius);
+}
+
+@layer utilities {
+  .prose {
+    --tw-prose-body: hsl(var(--foreground));
+    --tw-prose-headings: hsl(var(--foreground));
+    --tw-prose-bold: hsl(var(--foreground));
+    --tw-prose-quotes: hsl(var(--foreground));
+    --tw-prose-counters: hsl(var(--foreground));
+    --tw-prose-bullets: hsl(var(--foreground));
+    --tw-prose-hr: hsl(var(--border));
+    --tw-prose-th-borders: hsl(var(--border));
+    --tw-prose-td-borders: hsl(var(--border));
+  }
+
+  .prose code::before,
+  .prose code::after { content: none !important; }
+
+  /* Tasteful blockquote: left border + subtle bg */
+  .prose blockquote {
+    @apply not-italic border-l-4 pl-4 pr-3 py-2 rounded-r-lg;
+    background: color-mix(in oklab, hsl(var(--card-foreground)) 6%, transparent);
+    border-color: color-mix(in oklab, hsl(var(--card-foreground)) 24%, transparent);
+  }
+
+  /* Tables: zebra rows */
+  .prose table {
+    @apply w-full border-collapse overflow-hidden;
+  }
+  .prose thead th {
+    @apply bg-gray-100 dark:bg-gray-800 font-semibold;
+  }
+  .prose tbody tr:nth-child(odd) {
+    @apply bg-gray-50 dark:bg-gray-900/40;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+}
+
+.markdown-preview {
+  h1 { @apply text-2xl font-bold my-2; }
+  h2 { @apply text-xl font-bold my-2; }
+  h3 { @apply text-lg font-bold my-2; }
+  p { @apply my-2; }
+  ul, ol { @apply list-disc ml-4 my-2; }
+  li { @apply my-1; }
+  strong { @apply font-bold; }
+  em { @apply italic; }
+  a { @apply underline; }
+  img { @apply max-w-full h-auto my-2; }
+  pre { @apply p-4 rounded my-2 overflow-x-auto; }
+  code { @apply px-1 rounded; }
+}
+
+@layer components {
+  /* Preview card wrapper */
+  .preview-card {
+    @apply min-h-[45vh] md:h-full overflow-auto
+           rounded-2xl border shadow-sm
+           bg-card text-card-foreground
+           p-5 md:p-6
+           prose prose-base md:prose-lg max-w-none;
+  }
+
+  /* Typography tweaks inside the preview */
+  .preview-card :where(h1) { @apply mt-0 text-3xl md:text-4xl font-semibold; }
+  .preview-card :where(h2) { @apply mt-6 text-2xl md:text-3xl font-semibold; }
+  .preview-card :where(h3) { @apply mt-4 font-semibold; }
+
+  .preview-card :where(p) { @apply my-3; }
+  .preview-card :where(ul, ol) { @apply my-3; }
+  .preview-card :where(li) { @apply my-1; }
+  .preview-card :where(hr) { @apply my-6; }
+
+  .preview-card :where(a) {
+    @apply underline decoration-1
+           text-blue-600 dark:text-blue-400 hover:opacity-90;
+  }
+
+  .preview-card :where(code) {
+    @apply px-1.5 py-0.5 rounded
+           bg-gray-100 dark:bg-gray-800/70 text-inherit;
+  }
+
+  .preview-card :where(pre) {
+    @apply bg-gray-950/90 dark:bg-gray-900/90
+           text-gray-100 rounded-xl p-4 overflow-x-auto;
+  }
+
+  .preview-card :where(img) { @apply rounded-xl mx-auto; }
+  .preview-card :where(table) { @apply rounded-lg overflow-hidden; }
+}
